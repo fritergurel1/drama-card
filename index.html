@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4b1a4e" />
+  <title>Дорамная открытка 💌</title>
+  <style>
+    :root{
+      --pink:#ff78b7;
+      --rose:#ff4f97;
+      --cream:#fff4dc;
+      --gold:#ffd36b;
+      --violet:#6f2c85;
+      --dark:#19091e;
+      --glass:rgba(255,255,255,.16);
+      --line:rgba(255,255,255,.34);
+      --shadow:0 24px 70px rgba(0,0,0,.38);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%;margin:0}
+    body{
+      min-height:100dvh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:white;
+      overflow-x:hidden;
+      background:#25102d;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:-18px;
+      z-index:-3;
+      background:
+        linear-gradient(180deg, rgba(25,9,30,.16), rgba(25,9,30,.78)),
+        url("bg.jpg") center/cover no-repeat;
+      filter:saturate(1.12) contrast(1.03) brightness(.86);
+      transform:scale(1.03);
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        radial-gradient(circle at 20% 8%, rgba(255,211,107,.34), transparent 28%),
+        radial-gradient(circle at 86% 18%, rgba(255,120,183,.28), transparent 25%),
+        linear-gradient(135deg, rgba(52,15,65,.55), rgba(255,79,151,.22) 45%, rgba(0,0,0,.62));
+      pointer-events:none;
+    }
+
+    .page{
+      min-height:100dvh;
+      display:grid;
+      place-items:center;
+      padding:18px 13px calc(18px + env(safe-area-inset-bottom));
+      position:relative;
+      isolation:isolate;
+    }
+
+    .floaters{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+    .floater{
+      position:absolute;
+      bottom:-80px;
+      font-size:clamp(22px,7vw,38px);
+      opacity:.72;
+      filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));
+      animation:floatUp var(--time) linear infinite;
+      animation-delay:var(--delay);
+      left:var(--x);
+    }
+    @keyframes floatUp{
+      from{transform:translate3d(0,0,0) rotate(0deg); opacity:0}
+      10%{opacity:.78}
+      85%{opacity:.62}
+      to{transform:translate3d(var(--drift),-115dvh,0) rotate(28deg);opacity:0}
+    }
+
+    .card{
+      width:min(92vw,430px);
+      max-height:calc(100dvh - 28px);
+      overflow:auto;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.10));
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      padding:18px;
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      background:linear-gradient(115deg, transparent 0 22%, rgba(255,255,255,.28) 34%, transparent 46% 100%);
+      transform:translateX(-115%);
+      animation:shine 5s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes shine{45%,100%{transform:translateX(115%)}}
+
+    .badge{
+      width:max-content;
+      max-width:100%;
+      margin:0 auto 12px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.28);
+      color:var(--cream);
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      text-align:center;
+      box-shadow:0 10px 24px rgba(0,0,0,.16);
+    }
+
+    .poster-chip{
+      margin:0 auto 12px;
+      width:118px;
+      height:118px;
+      border-radius:34px;
+      padding:4px;
+      background:linear-gradient(135deg, var(--gold), var(--pink), #9b65ff);
+      box-shadow:0 18px 42px rgba(0,0,0,.34);
+      transform:rotate(-2deg);
+    }
+    .poster-chip div{
+      width:100%;height:100%;border-radius:30px;
+      background:url("bg.jpg") center/cover no-repeat;
+      border:2px solid rgba(255,255,255,.74);
+    }
+
+    h1,h2,p{margin:0}
+    h1{
+      font-size:clamp(27px,8vw,43px);
+      line-height:.96;
+      text-align:center;
+      letter-spacing:-.05em;
+      text-wrap:balance;
+      margin:8px 0 10px;
+      text-shadow:0 8px 28px rgba(0,0,0,.45);
+    }
+    h2{
+      font-size:clamp(22px,6.5vw,31px);
+      line-height:1.03;
+      text-align:center;
+      letter-spacing:-.035em;
+      margin:8px 0 10px;
+      text-wrap:balance;
+    }
+    .lead{
+      color:rgba(255,255,255,.92);
+      text-align:center;
+      font-size:15.5px;
+      line-height:1.45;
+      margin:0 auto 14px;
+      max-width:33ch;
+      text-shadow:0 3px 14px rgba(0,0,0,.35);
+    }
+    .warm{
+      margin:13px 0;
+      padding:14px;
+      border-radius:22px;
+      background:rgba(255,244,220,.16);
+      border:1px solid rgba(255,244,220,.26);
+      color:#fff8ef;
+      font-size:15px;
+      line-height:1.42;
+    }
+    .warm b{color:#ffe18a}
+
+    .progress{
+      display:flex;
+      gap:7px;
+      justify-content:center;
+      margin:8px 0 14px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.32);
+      transition:.25s ease;
+    }
+    .dot.active{width:22px;background:linear-gradient(90deg,var(--gold),var(--pink));box-shadow:0 0 18px rgba(255,120,183,.72)}
+
+    .question{
+      font-size:20px;
+      line-height:1.13;
+      font-weight:900;
+      text-align:center;
+      text-wrap:balance;
+      margin:8px 0 12px;
+      color:#fff;
+    }
+
+    .answers{display:grid;gap:10px;margin-top:12px}
+    button{
+      border:0;
+      border-radius:18px;
+      padding:13px 14px;
+      min-height:50px;
+      font:inherit;
+      font-weight:850;
+      color:#35103b;
+      background:linear-gradient(135deg, #fff7df, #ffd2e7 55%, #ffabd0);
+      box-shadow:0 12px 24px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.78);
+      cursor:pointer;
+      transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+    }
+    button:active{transform:scale(.97)}
+    button:hover{filter:brightness(1.04);box-shadow:0 16px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.78)}
+    .ghost{
+      color:#fff;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.27);
+      box-shadow:none;
+    }
+    .tiny{
+      min-height:42px;
+      padding:10px 12px;
+      border-radius:15px;
+      font-size:14px;
+    }
+
+    .name-box{display:grid;gap:10px;margin:12px 0 0}
+    input{
+      width:100%;
+      border:1px solid rgba(255,255,255,.32);
+      outline:0;
+      border-radius:18px;
+      padding:14px 14px;
+      background:rgba(255,255,255,.17);
+      color:#fff;
+      font:inherit;
+      font-weight:750;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    input::placeholder{color:rgba(255,255,255,.72)}
+
+    .postcard{
+      margin-top:12px;
+      padding:15px;
+      border-radius:24px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255,211,107,.30), transparent 32%),
+        linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.12));
+      border:1px dashed rgba(255,255,255,.46);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+      text-align:left;
+    }
+    .postcard .stamp{
+      float:right;
+      width:66px;height:66px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.32);
+      font-size:32px;
+      transform:rotate(7deg);
+      margin-left:10px;
+    }
+    .postcard p{font-size:15.5px;line-height:1.48;color:#fffaf2}
+    .postcard b{color:#ffe083}
+    .signature{text-align:right;margin-top:10px;color:#ffe7f2;font-weight:900}
+
+    .final-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+    .copied{
+      min-height:18px;
+      text-align:center;
+      font-size:13px;
+      color:#ffe99b;
+      font-weight:800;
+      margin-top:8px;
+    }
+
+    .hide{display:none!important}
+    .pop{animation:pop .34s ease both}
+    @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+    .confetti-piece{
+      position:fixed;
+      top:-16px;
+      z-index:20;
+      width:10px;height:16px;
+      border-radius:3px;
+      pointer-events:none;
+      animation:fall 1.55s ease-in forwards;
+    }
+    @keyframes fall{
+      to{transform:translateY(105dvh) rotate(600deg);opacity:0}
+    }
+
+    @media (min-width:520px){
+      .card{padding:22px}
+      .answers{grid-template-columns:1fr 1fr}
+      .answers.single{grid-template-columns:1fr}
+      .final-actions{grid-template-columns:1fr 1fr}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="floaters" aria-hidden="true">
+    <span class="floater" style="--x:7%;--time:12s;--delay:-2s;--drift:34px">💖</span>
+    <span class="floater" style="--x:22%;--time:15s;--delay:-6s;--drift:-26px">👑</span>
+    <span class="floater" style="--x:48%;--time:13s;--delay:-4s;--drift:28px">✨</span>
+    <span class="floater" style="--x:72%;--time:16s;--delay:-9s;--drift:-36px">💌</span>
+    <span class="floater" style="--x:88%;--time:12s;--delay:-1s;--drift:20px">🌸</span>
+  </div>
+
+  <main class="page">
+    <section class="card pop" id="app" aria-live="polite">
+      <div class="badge">мини‑сайт • дорамная открытка</div>
+
+      <div id="screenStart">
+        <div class="poster-chip" aria-hidden="true"><div></div></div>
+        <h1>Привет, Ваше Высочество 👑</h1>
+        <p class="lead">Перед входом во дворец — один тёплый вопрос по дораме <b>«Жена принца 21 века»</b>.</p>
+        <div class="warm">
+          Если эта открытка была бы серией дорамы, она называлась бы:<br>
+          <b>«Как один человек решил подружиться максимально мило»</b> 😄
+        </div>
+        <div class="name-box">
+          <input id="nameInput" maxlength="24" autocomplete="name" placeholder="Можно написать имя ✨" />
+          <button id="startBtn">Открыть вопрос 💌</button>
+        </div>
+      </div>
+
+      <div id="screenQuiz" class="hide">
+        <div class="progress" id="progress"></div>
+        <div class="question" id="questionText"></div>
+        <p class="lead" id="questionHint"></p>
+        <div class="answers" id="answers"></div>
+      </div>
+
+      <div id="screenFinal" class="hide">
+        <div class="poster-chip" aria-hidden="true"><div></div></div>
+        <h2 id="finalTitle">Королевская открытка открыта 💖</h2>
+        <p class="lead" id="finalLead">Ты прошла маленький дорамный тест!</p>
+
+        <div class="postcard">
+          <div class="stamp">👑</div>
+          <p id="postcardText">
+            Привет! Я хотел(а) сказать по‑доброму и без лишней драмы: <b>давай станем друзьями?</b>
+            С тобой хочется обсуждать серии, смеяться над смешными моментами и просто тепло общаться.
+          </p>
+          <p class="signature">— твой дорамный кандидат в друзья ✨</p>
+        </div>
+
+        <div class="answers single" style="margin-top:12px">
+          <button id="yesBtn">Да, давай дружить 🫶</button>
+          <button class="ghost" id="laterBtn">Можно начать с «привет» ☕</button>
+        </div>
+
+        <div class="final-actions">
+          <button class="tiny" id="copyBtn">Скопировать ответ</button>
+          <button class="tiny ghost" id="againBtn">Пройти ещё раз</button>
+        </div>
+        <div class="copied" id="copiedText"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const start = document.getElementById('screenStart');
+    const quiz = document.getElementById('screenQuiz');
+    const final = document.getElementById('screenFinal');
+    const qText = document.getElementById('questionText');
+    const qHint = document.getElementById('questionHint');
+    const answers = document.getElementById('answers');
+    const progress = document.getElementById('progress');
+    const nameInput = document.getElementById('nameInput');
+    const finalTitle = document.getElementById('finalTitle');
+    const finalLead = document.getElementById('finalLead');
+    const postcardText = document.getElementById('postcardText');
+    const copiedText = document.getElementById('copiedText');
+
+    let step = 0;
+    let vibe = [];
+
+    const questions = [
+      {
+        text: 'Если бы ты попала в «Жену принца 21 века», что бы сделала первым делом?',
+        hint: 'Выбирай сердцем — дворцовая охрана не осуждает 😄',
+        options: [
+          ['Нашла бы принца и спросила: «чай или интриги?»', 'смешная'],
+          ['Проверила бы гардероб, там точно красота', 'стильная'],
+          ['Разобралась бы, кто тут строит козни', 'умная'],
+          ['Сделала бы селфи во дворце', 'солнечная']
+        ]
+      },
+      {
+        text: 'Какая дорамная дружба тебе ближе?',
+        hint: 'Тут нет неправильных ответов, только разные вайбы ✨',
+        options: [
+          ['Обсуждать серии до ночи', 'дорамная'],
+          ['Смеяться с мемов и кринжа', 'смешная'],
+          ['Поддерживать друг друга как в финале', 'тёплая'],
+          ['Иногда молчать, но понимать', 'уютная']
+        ]
+      },
+      {
+        text: 'Финальный вопрос: готова открыть тёплую открытку?',
+        hint: 'Спойлер: там очень мирное предложение дружбы 💌',
+        options: [
+          ['Да, открывай!', 'смелая'],
+          ['Только если там милота', 'милая'],
+          ['Ваше Высочество, я готова 👑', 'королевская'],
+          ['Ну ладно, удиви меня', 'загадочная']
+        ]
+      }
+    ];
+
+    function personName(){
+      const n = nameInput.value.trim().replace(/[<>]/g, '');
+      return n || 'ты';
+    }
+
+    function switchScreen(show){
+      [start, quiz, final].forEach(el => el.classList.add('hide'));
+      show.classList.remove('hide');
+      show.classList.remove('pop');
+      void show.offsetWidth;
+      show.classList.add('pop');
+    }
+
+    function renderProgress(){
+      progress.innerHTML = '';
+      questions.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i <= step ? ' active' : '');
+        progress.appendChild(dot);
+      });
+    }
+
+    function renderQuestion(){
+      renderProgress();
+      const q = questions[step];
+      qText.textContent = q.text;
+      qHint.textContent = q.hint;
+      answers.innerHTML = '';
+      q.options.forEach(([label, tag]) => {
+        const btn = document.createElement('button');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          vibe.push(tag);
+          if(step < questions.length - 1){
+            step++;
+            renderQuestion();
+          } else {
+            showFinal();
+          }
+        });
+        answers.appendChild(btn);
+      });
+    }
+
+    function showFinal(){
+      const name = personName();
+      const mainVibe = vibe.includes('смешная') ? 'смешной и лёгкий' : vibe.includes('тёплая') ? 'тёплый и добрый' : vibe.includes('стильная') ? 'стильный и королевский' : 'уютный и дорамный';
+      finalTitle.textContent = name === 'ты' ? 'Королевская открытка открыта 💖' : `${name}, открытка открыта 💖`;
+      finalLead.textContent = `Твой вайб: ${mainVibe}. Очень подходит для дружбы!`;
+      postcardText.innerHTML = `Привет! Я хотел(а) сказать по‑доброму и без лишней драмы: <b>давай станем друзьями?</b><br><br>С тобой хочется обсуждать дорамы, смеяться над смешными моментами и поддерживать друг друга так тепло, будто мы главные герои в самой уютной серии. 🫶`;
+      switchScreen(final);
+      confetti();
+    }
+
+    function confetti(){
+      const colors = ['#ffd36b','#ff78b7','#fff4dc','#a36bff','#ff4f97'];
+      for(let i=0;i<34;i++){
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random()*100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random()*0.45) + 's';
+        piece.style.transform = `rotate(${Math.random()*180}deg)`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2200);
+      }
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      step = 0; vibe = [];
+      switchScreen(quiz);
+      renderQuestion();
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      copiedText.textContent = 'Ура! Это начало дружбы уровня «лучшая серия сезона» 💖';
+      confetti();
+    });
+
+    document.getElementById('laterBtn').addEventListener('click', () => {
+      copiedText.textContent = 'Тогда начнём мягко: привет! Какой у тебя любимый момент в дорамах? ☕';
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = 'Да, давай дружить 🫶 Обсудим дорамы?';
+      try{
+        await navigator.clipboard.writeText(text);
+        copiedText.textContent = 'Ответ скопирован — можно отправить в чат ✨';
+      }catch(e){
+        copiedText.textContent = 'Ответ: «Да, давай дружить 🫶 Обсудим дорамы?»';
+      }
+    });
+
+    document.getElementById('againBtn').addEventListener('click', () => {
+      copiedText.textContent = '';
+      step = 0; vibe = [];
+      switchScreen(start);
+    });
+  </script>
+</body>
+</html>
